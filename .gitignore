@@ -1,0 +1,27 @@
+# Dependências (recriadas com npm install)
+node_modules/
+
+# Arquivos gerados pelo Cypress
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+
+# Relatórios de teste
+cypress/reports/
+cypress/results/
+mochawesome-report/
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+cypress.env.json
+
+# Logs
+*.log
+
+# Sistema operacional e editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
