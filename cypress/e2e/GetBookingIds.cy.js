@@ -33,7 +33,7 @@ describe('Testes de pesquisa de IDs de reserva na API Restful Booker via GET', (
     it('Deve retornar um ID de reserva que não existe', () => {
         cy.request({
             method: "GET",
-            url:"https://restful-booker.herokuapp.com/booking/9999",
+            url:"https://restful-booker.herokuapp.com/booking/999999999",
             failOnStatusCode: false, // para não falhar o teste caso o status code seja diferente de 2xx
         }).then((response) => {
             expect(response.status).to.eq(404);

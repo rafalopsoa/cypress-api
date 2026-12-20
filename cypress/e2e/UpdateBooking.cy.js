@@ -93,7 +93,7 @@ describe('Testes de atualização de reservas na API Restful Booker via PUT', ()
     it('Deve tentar atualizar uma reserva inexistente', () => {
         cy.request({
             method: "PUT",
-            url: "https://restful-booker.herokuapp.com/booking/9999",
+            url: "https://restful-booker.herokuapp.com/booking/999999999",
             headers: {
                 Cookie: `token=${token}`,
             },
@@ -136,7 +136,7 @@ describe('Testes de atualização de reservas na API Restful Booker via PUT', ()
                     additionalneeds: "Brunch americano",
                 },
             }).then((response) => {
-                expect(response.status).to.eq(200); // API retorna 500 para dados inválidos.
+                expect(response.status).to.eq(200); // API aceita dados inválidos e retorna 200. O esperado seria 400 (Bad Request).
                 cy.log("Resposta completa:", response);
                 console.log("Resposta completa:", response);
             });
@@ -154,6 +154,8 @@ describe('Testes de atualização de reservas na API Restful Booker via PUT', ()
             body: {
 
             },
+        }).then((response) => {
+            expect(response.status).to.eq(400); // Campos obrigatórios ausentes: API retorna 400.
         });
     });
 })   
